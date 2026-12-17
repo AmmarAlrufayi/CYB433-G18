@@ -1,0 +1,45 @@
+Problem executing hardhat: ◇ injected env (0) from .env
+◇ injected env (0) from .env
+
+INFO:Detectors:
+Detector: incorrect-equality
+CredentialRegistry.extendExpiry(bytes32,uint256) (contracts/CredentialRegistry.sol#79-85) uses a dangerous strict equality:
+	- require(bool,string)(credentials[credentialHash].status == Status.Valid,Not valid) (contracts/CredentialRegistry.sol#80)
+CredentialRegistry.revokeCredential(bytes32,bytes32) (contracts/CredentialRegistry.sol#88-97) uses a dangerous strict equality:
+	- require(bool,string)(credentials[credentialHash].status == Status.Valid,Already revoked) (contracts/CredentialRegistry.sol#90)
+CredentialRegistry.verifyCredential(bytes32) (contracts/CredentialRegistry.sol#101-111) uses a dangerous strict equality:
+	- notExpired = c.expiresAt == 0 || c.expiresAt > block.timestamp (contracts/CredentialRegistry.sol#107)
+CredentialRegistry.verifyCredential(bytes32) (contracts/CredentialRegistry.sol#101-111) uses a dangerous strict equality:
+	- valid = c.status == Status.Valid && notExpired && issuerActive (contracts/CredentialRegistry.sol#109)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#dangerous-strict-equalities
+INFO:Detectors:
+Detector: timestamp
+CredentialRegistry.issueCredential(bytes32,uint256) (contracts/CredentialRegistry.sol#64-77) uses timestamp for comparisons
+	Dangerous comparisons:
+	- require(bool,string)(credentials[credentialHash].status == Status.None,Already exists) (contracts/CredentialRegistry.sol#66)
+	- require(bool,string)(expiresAt == 0 || expiresAt > block.timestamp,Bad expiry) (contracts/CredentialRegistry.sol#67)
+CredentialRegistry.extendExpiry(bytes32,uint256) (contracts/CredentialRegistry.sol#79-85) uses timestamp for comparisons
+	Dangerous comparisons:
+	- require(bool,string)(credentials[credentialHash].status == Status.Valid,Not valid) (contracts/CredentialRegistry.sol#80)
+	- require(bool,string)(credentials[credentialHash].expiresAt != 0,No expiry set) (contracts/CredentialRegistry.sol#81)
+	- require(bool,string)(newExpiry > credentials[credentialHash].expiresAt,Not later) (contracts/CredentialRegistry.sol#82)
+CredentialRegistry.revokeCredential(bytes32,bytes32) (contracts/CredentialRegistry.sol#88-97) uses timestamp for comparisons
+	Dangerous comparisons:
+	- require(bool,string)(credentials[credentialHash].status != Status.None,Credential not found) (contracts/CredentialRegistry.sol#89)
+	- require(bool,string)(credentials[credentialHash].status == Status.Valid,Already revoked) (contracts/CredentialRegistry.sol#90)
+	- isIssuerOfCredential = credentials[credentialHash].issuer == msg.sender && hasRole(ISSUER_ROLE,msg.sender) (contracts/CredentialRegistry.sol#91)
+	- require(bool,string)(isIssuerOfCredential || hasRole(DEFAULT_ADMIN_ROLE,msg.sender),Not authorised) (contracts/CredentialRegistry.sol#92)
+CredentialRegistry.verifyCredential(bytes32) (contracts/CredentialRegistry.sol#101-111) uses timestamp for comparisons
+	Dangerous comparisons:
+	- notExpired = c.expiresAt == 0 || c.expiresAt > block.timestamp (contracts/CredentialRegistry.sol#107)
+	- valid = c.status == Status.Valid && notExpired && issuerActive (contracts/CredentialRegistry.sol#109)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp
+INFO:Detectors:
+Detector: naming-convention
+Variable CredentialRegistry.ISSUER_ROLE (contracts/CredentialRegistry.sol#9) is not in mixedCase
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#conformance-to-solidity-naming-conventions
+INFO:Detectors:
+Detector: constable-states
+CredentialRegistry.ISSUER_ROLE (contracts/CredentialRegistry.sol#9) should be constant 
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#state-variables-that-could-be-declared-constant
+INFO:Slither:. analyzed (12 contracts with 102 detectors), 10 result(s) found

@@ -1,0 +1,16 @@
+Problem executing hardhat: ◇ injected env (0) from .env
+◇ injected env (0) from .env
+
+'npx hardhat compile --force' running (wd: C:\Users\hosam\Desktop\CYB433_Project_Repo)
+INFO:Detectors:
+Detector: timestamp
+CredentialRegistry.issueCredential(bytes32,uint40) (contracts/CredentialRegistry.sol#84-99) uses timestamp for comparisons
+        Dangerous comparisons:
+        - expiresAt != 0 && expiresAt <= block.timestamp (contracts/CredentialRegistry.sol#87)
+CredentialRegistry.verifyCredential(bytes32) (contracts/CredentialRegistry.sol#130-140) uses timestamp for comparisons
+        Dangerous comparisons:
+        - expired = c.expiresAt != 0 && c.expiresAt <= block.timestamp (contracts/CredentialRegistry.sol#136)
+        - statusNotValid = c.status != Status.Valid (contracts/CredentialRegistry.sol#137)
+        - valid = ! statusNotValid && ! expired && hasRole(ISSUER_ROLE,c.issuer) (contracts/CredentialRegistry.sol#138)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#block-timestamp
+INFO:Slither:. analyzed (12 contracts with 76 detectors), 2 result(s) found
